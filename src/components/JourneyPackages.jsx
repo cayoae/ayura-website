@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { useBooking } from '../contexts/BookingContext'
 
 const journeyPackages = [
   {
@@ -110,6 +111,7 @@ function JourneyPackageCard({ package: pkg, index }) {
   const [isVisible, setIsVisible] = useState(false)
   const [showDetails, setShowDetails] = useState(false)
   const cardRef = useRef(null)
+  const { openBooking } = useBooking()
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -278,12 +280,7 @@ function JourneyPackageCard({ package: pkg, index }) {
 
       {/* CTA Button */}
       <button
-        onClick={() => {
-          const contactSection = document.getElementById('contatti')
-          if (contactSection) {
-            contactSection.scrollIntoView({ behavior: 'smooth' })
-          }
-        }}
+        onClick={() => openBooking()}
         className="w-full bg-gradient-to-r from-ayura-terracotta to-ayura-rust text-white py-4 rounded-xl font-bold text-lg hover:shadow-2xl transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2 group"
       >
         Prenota il Tuo Viaggio
@@ -296,6 +293,8 @@ function JourneyPackageCard({ package: pkg, index }) {
 }
 
 export default function JourneyPackages() {
+  const { openBooking } = useBooking()
+
   return (
     <section id="viaggi" className="py-20 bg-gradient-to-b from-ayura-neutral-light to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -329,12 +328,7 @@ export default function JourneyPackages() {
             un percorso su misura per te, con un risparmio garantito sui trattamenti multipli.
           </p>
           <button
-            onClick={() => {
-              const contactSection = document.getElementById('contatti')
-              if (contactSection) {
-                contactSection.scrollIntoView({ behavior: 'smooth' })
-              }
-            }}
+            onClick={() => openBooking()}
             className="bg-ayura-terracotta text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-ayura-rust transition-all transform hover:scale-105 shadow-lg inline-flex items-center gap-2"
           >
             Richiedi Consulenza Personalizzata

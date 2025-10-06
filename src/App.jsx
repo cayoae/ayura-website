@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BookingProvider } from './contexts/BookingContext'
 import Navigation from './components/Navigation'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -14,20 +15,22 @@ import WhatsAppButton from './components/WhatsAppButton'
 
 function App() {
   return (
-    <div className="min-h-screen bg-ayura-neutral-light">
-      <Navigation />
-      <Hero />
-      <About />
-      <Services />
-      <JourneyPackages />
-      <Team />
-      <Testimonials />
-      <InstagramFeed />
-      <GiftCertificates />
-      <Contact />
-      <Footer />
-      <WhatsAppButton />
-    </div>
+    <BookingProvider>
+      <div className="min-h-screen bg-ayura-neutral-light">
+        <Navigation />
+        <Hero />
+        <About />
+        <Services />
+        <JourneyPackages />
+        <Team />
+        <Testimonials />
+        <InstagramFeed />
+        <GiftCertificates />
+        <Contact />
+        <Footer />
+        <WhatsAppButton />
+      </div>
+    </BookingProvider>
   )
 }
 

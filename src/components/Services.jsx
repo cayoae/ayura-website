@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { useBooking } from '../contexts/BookingContext'
 import DownloadMenu from './DownloadMenu'
 
 // Elegant SVG Icon Component
@@ -177,6 +178,7 @@ function ServiceCard({ service, index }) {
   const [isVisible, setIsVisible] = useState(false)
   const [showJourney, setShowJourney] = useState(false)
   const cardRef = useRef(null)
+  const { openBooking } = useBooking()
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -306,19 +308,7 @@ function ServiceCard({ service, index }) {
 
       {/* Book Button */}
       <button
-        onClick={() => {
-          const contactSection = document.getElementById('contatti')
-          if (contactSection) {
-            contactSection.scrollIntoView({ behavior: 'smooth' })
-            // Pre-select the service in the form
-            setTimeout(() => {
-              const serviceSelect = document.querySelector('select[name="service"]')
-              if (serviceSelect) {
-                serviceSelect.value = service.title
-              }
-            }, 500)
-          }
-        }}
+        onClick={() => openBooking()}
         className="w-full bg-ayura-terracotta text-white py-3 rounded-xl font-semibold hover:bg-ayura-rust transition-all transform hover:scale-[1.02] shadow-md hover:shadow-lg flex items-center justify-center gap-2 group/btn"
       >
         Prenota Ora

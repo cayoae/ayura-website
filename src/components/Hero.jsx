@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
+import { useBooking } from '../contexts/BookingContext'
 
 export default function Hero() {
   const [isLoaded, setIsLoaded] = useState(false)
+  const { openBooking } = useBooking()
 
   useEffect(() => {
     setIsLoaded(true)
@@ -87,7 +89,7 @@ export default function Hero() {
             style={{ transitionDelay: '800ms' }}
           >
             <button
-              onClick={scrollToContact}
+              onClick={() => openBooking()}
               className="group bg-white text-ayura-burgundy px-8 py-4 rounded-full font-semibold text-lg hover:bg-ayura-cream transition-all transform hover:scale-105 shadow-xl hover:shadow-2xl relative overflow-hidden"
             >
               <span className="relative z-10">Prenota il Tuo Trattamento</span>
